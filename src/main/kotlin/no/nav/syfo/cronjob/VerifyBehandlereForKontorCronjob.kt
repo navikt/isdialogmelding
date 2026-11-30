@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory
 import java.util.UUID
 
 const val ALERIS_HER_ID = "2033"
+const val VOLVAT_HER_ID = "91338"
 
 class VerifyBehandlereForKontorCronjob(
     val behandlerService: BehandlerService,
@@ -43,7 +44,7 @@ class VerifyBehandlereForKontorCronjob(
         val verifyResult = DialogmeldingCronjobResult()
 
         val behandlerKontorListe = behandlerService.getKontor().filter {
-            it.herId != null && it.dialogmeldingEnabled != null && it.herId != ALERIS_HER_ID
+            it.herId != null && it.dialogmeldingEnabled != null && it.herId != ALERIS_HER_ID && it.herId != VOLVAT_HER_ID
         }
         behandlerKontorListe.forEach { behandlerKontor ->
             try {
