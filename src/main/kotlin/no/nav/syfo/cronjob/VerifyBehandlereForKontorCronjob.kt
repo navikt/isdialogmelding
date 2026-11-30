@@ -23,7 +23,6 @@ import org.slf4j.LoggerFactory
 import java.util.UUID
 
 const val ALERIS_HER_ID = "2033"
-val TJENESTE_SYNC_WHITELIST_HERIDS = mutableListOf("146067", "166579", "143749", "155747")
 
 class VerifyBehandlereForKontorCronjob(
     val behandlerService: BehandlerService,
@@ -103,9 +102,9 @@ class VerifyBehandlereForKontorCronjob(
                             getPersonBehandlereForKontor(behandlerKontor).filter { it.invalidated == null },
                         )
 
-                        behandlerKontorFraAdresseregisteret.tjenester?.let { tjenesterFraAdresseregisteret ->
+                        if (aktiveBehandlereForKontor.isEmpty()) {
                             syncTjenester(
-                                tjenesterFraAdresseregisteret = tjenesterFraAdresseregisteret,
+                                tjenesterFraAdresseregisteret = behandlerKontorFraAdresseregisteret.tjenester,
                                 behandlerKontor = behandlerKontor,
                             )
                         }
@@ -367,8 +366,8 @@ class VerifyBehandlereForKontorCronjob(
         tjenesterFraAdresseregisteret: List<TjenesteFraAdresseregisteretDTO>,
         behandlerKontor: PBehandlerKontor,
     ) {
-        if (behandlerKontor.herId !in TJENESTE_SYNC_WHITELIST_HERIDS) {
-            log.info("VerifyBehandlereForKontorCronjob: Skipping tjeneste sync for kontor ${behandlerKontor.herId} since not in whitelist")
+        if (behandlerKontor.navn == null || behandlerKontor.navn.contains("kommune", ignoreCase = true)) {
+            log.info("VerifyBehandlereForKontorCronjob: Skipping tjeneste sync for kontor ${behandlerKontor.herId} since kommune or no name in Modia")
             return
         }
         val existingTjenester = behandlerService.getBehandlereForKontor(behandlerKontor).filter { it.isTjeneste() }
