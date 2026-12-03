@@ -18,7 +18,7 @@ class DialogmeldingService(
     val pdlClient: PdlClient,
     val mqSender: MQSender,
     val outgoingDialogMessageProducer: OutgoingDialogMessageProducer,
-    val edi2SendEnabledHerIds: Set<Int> = emptySet(),
+    val edi2SendEnabledHerIds: Set<Int> = setOf(8142326),
 ) {
     suspend fun sendMelding(melding: DialogmeldingToBehandlerBestilling) {
         if (shouldSendDialogmeldingToEdi2(melding)) {
