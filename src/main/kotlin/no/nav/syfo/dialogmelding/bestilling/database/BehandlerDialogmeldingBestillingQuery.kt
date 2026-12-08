@@ -132,7 +132,7 @@ fun DatabaseInterface.getBestilling(id: Int): PDialogmeldingToBehandlerBestillin
 
 const val queryGetBestillingerNotSent =
     """
-        SELECT * FROM BEHANDLER_DIALOGMELDING_BESTILLING WHERE sendt is NULL ORDER BY id LIMIT 50
+        SELECT * FROM BEHANDLER_DIALOGMELDING_BESTILLING WHERE sendt is NULL ORDER BY id LIMIT 100
     """
 
 fun DatabaseInterface.getDialogmeldingToBehandlerBestillingNotSendt(): List<PDialogmeldingToBehandlerBestilling> {
