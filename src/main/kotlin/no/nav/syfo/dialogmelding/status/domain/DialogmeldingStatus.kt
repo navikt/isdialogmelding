@@ -22,9 +22,13 @@ data class DialogmeldingStatus private constructor(
     val publishedAt: OffsetDateTime? = null,
 ) {
     companion object {
-        fun bestilt(bestilling: DialogmeldingToBehandlerBestilling): DialogmeldingStatus = create(
+        fun bestilt(
+            bestilling: DialogmeldingToBehandlerBestilling,
+            createdAt: OffsetDateTime = nowUTC(),
+        ): DialogmeldingStatus = create(
             status = DialogmeldingStatusType.BESTILT,
             bestilling = bestilling,
+            createdAt = createdAt,
         )
 
         fun sendt(bestilling: DialogmeldingToBehandlerBestilling): DialogmeldingStatus = create(
@@ -63,12 +67,13 @@ data class DialogmeldingStatus private constructor(
             status: DialogmeldingStatusType,
             bestilling: DialogmeldingToBehandlerBestilling,
             tekst: String? = null,
+            createdAt: OffsetDateTime = nowUTC(),
         ) = DialogmeldingStatus(
             uuid = UUID.randomUUID(),
             bestilling = bestilling,
             status = status,
             tekst = tekst,
-            createdAt = nowUTC(),
+            createdAt = createdAt,
         )
     }
 }

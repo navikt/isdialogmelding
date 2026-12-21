@@ -20,9 +20,8 @@ fun lagreDialogmeldingStatusBestiltOgSendt(database: TestDatabase) {
         dialogmeldingBestillingDTO.toDialogmeldingToBehandlerBestilling(behandler)
 
     val dialogmeldingStatusBestilt = DialogmeldingStatus.bestilt(
-        dialogmeldingToBehandlerBestilling
-    ).copy(
-        createdAt = OffsetDateTime.now().minusMinutes(30)
+        dialogmeldingToBehandlerBestilling,
+        createdAt = OffsetDateTime.now().minusMinutes(30),
     )
     val dialogmeldingStatusSendt = DialogmeldingStatus.sendt(
         dialogmeldingToBehandlerBestilling
