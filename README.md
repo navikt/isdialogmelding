@@ -26,7 +26,7 @@ Applikasjon for håndtering av dialogmeldinger i SYFO-domenet. Funksjonalitet:
 
 #### Requirements
 
-* JDK 21
+* JDK 25
 
 ### Build
 
